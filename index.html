@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лиана — земельный эксперт | Участок от государства: экспертиза до сделки</title>
+  <meta name="description" content="Помогаю инвесторам, предпринимателям и семьям получить ликвидную землю в аренду или собственность. Проверяю ограничения, готовлю документы, сопровождаю до решения.">
+  <style>
+    :root {
+      /* Felt — зелёная палитра (как было) */
+      --color-moss-canvas: #314218;
+      --color-fern: #3d521e;
+      --color-lichen: #64754b;
+      --color-forest-floor: #212f0c;
+      --color-deep-bog: #18210c;
+      --color-amber-compass: #dc8c46;
+      --color-bone-white: #ffffff;
+      --color-parchment: #eeeeee;
+      --color-charcoal: #333333;
+      --color-limestone: #d8dcd2;
+      --color-ink: #000000;
+
+      /* Typography */
+      --font-display: 'Fraunces', 'GT Alpina Standard', 'Tiempos Headline', 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', 'Atlas Grotesk', 'Söhne', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --text-caption: 12px;
+      --leading-caption: 1.43;
+      --tracking-caption: 0.4px;
+      --text-body-sm: 14px;
+      --leading-body-sm: 1.43;
+      --tracking-body-sm: 0.46px;
+      --text-body: 16px;
+      --leading-body: 1.5;
+      --tracking-body: 0.53px;
+      --text-subheading: 19px;
+      --leading-subheading: 1.33;
+      --tracking-subheading: 0px;
+      --text-heading-sm: 28px;
+      --leading-heading-sm: 1.11;
+      --tracking-heading-sm: -0.92px;
+      --text-heading: 36px;
+      --leading-heading: 1;
+      --tracking-heading: -1.19px;
+      --text-heading-lg: 50px;
+      --leading-heading-lg: 0.96;
+      --tracking-heading-lg: -1.65px;
+      --text-display: 86px;
+      --leading-display: 0.88;
+      --tracking-display: -3.44px;
+
+      --font-weight-light: 300;
+      --font-weight-regular: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --font-weight-bold: 700;
+
+      --spacing-4: 4px;
+      --spacing-8: 8px;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-20: 20px;
+      --spacing-24: 24px;
+      --spacing-32: 32px;
+      --spacing-36: 36px;
+      --spacing-48: 48px;
+      --spacing-64: 64px;
+      --spacing-72: 72px;
+      --spacing-80: 80px;
+      --spacing-120: 120px;
+
+      --page-max-width: 1200px;
+      --section-gap: 80px;
+      --card-padding: 24px;
+
+      --radius-md: 6px;
+      --radius-lg: 10px;
+      --radius-2xl: 20px;
+      --radius-cards: 6px;
+      --radius-buttons: 20px;
+
+      --shadow-sm: rgba(0, 0, 0, 0.2) 0px 2px 5px 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-moss-canvas);
+      color: var(--color-parchment);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      letter-spacing: var(--tracking-body);
+      overflow-wrap: break-word;
+    }
+
+    @keyframes heroFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== ПЕРВЫЙ ЭКРАН ===== */
+    .hero {
+      background: var(--color-moss-canvas);
+      color: var(--color-parchment);
+      animation: heroFade 400ms ease-out both;
+      width: 100%;
+    }
+
+    .hero-inner {
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: var(--spacing-80) var(--spacing-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-bone-white);
+      font-size: clamp(2.25rem, 8vw, 5.375rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      margin: 0;
+      text-align: center;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    .hero-text {
+      text-align: left;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero p {
+      margin: 0 0 var(--spacing-16);
+      text-align: left;
+    }
+
+    .hero .lead {
+      font-size: var(--text-subheading);
+      line-height: var(--leading-subheading);
+      color: var(--color-parchment);
+    }
+
+    .hero ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 var(--spacing-24);
+      text-align: left;
+    }
+
+    .hero ul li {
+      margin-bottom: var(--spacing-8);
+      color: var(--color-parchment);
+      position: relative;
+      padding-left: var(--spacing-20);
+    }
+
+    .hero ul li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--color-amber-compass);
+    }
+
+    .hero small {
+      color: var(--color-limestone);
+    }
+
+    /* ===== КНОПКА (amber, как было) ===== */
+    .btn {
+      display: inline-block;
+      background: var(--color-amber-compass);
+      color: var(--color-bone-white);
+      font-family: var(--font-body);
+      font-weight: var(--font-weight-medium);
+      font-size: var(--text-body);
+      line-height: 1.3;
+      letter-spacing: 0.033em;
+      text-decoration: none;
+      border: none;
+      padding: var(--spacing-16) var(--spacing-24);
+      border-radius: var(--radius-buttons);
+      cursor: pointer;
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #c97a36;
+      color: var(--color-bone-white);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--color-bone-white);
+      outline-offset: 3px;
+    }
+
+    /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+    .wrap {
+      width: 100%;
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: var(--spacing-80) var(--spacing-24) var(--spacing-120);
+    }
+
+    section {
+      margin-bottom: var(--section-gap);
+    }
+
+    section > h2 {
+      font-family: var(--font-display);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-bone-white);
+      font-size: clamp(1.75rem, 5vw, 3.125rem);
+      line-height: 0.96;
+      letter-spacing: -0.033em;
+      margin: 0 0 var(--spacing-16);
+      text-align: center;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    section > h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-subheading);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.33;
+      letter-spacing: 0;
+      color: var(--color-bone-white);
+      margin: var(--spacing-32) 0 var(--spacing-8);
+    }
+
+    p {
+      margin: 0 0 var(--spacing-16);
+    }
+
+    ul {
+      margin: 0 0 var(--spacing-16);
+      padding-left: var(--spacing-20);
+    }
+
+    li {
+      margin-bottom: var(--spacing-8);
+    }
+
+    small {
+      color: var(--color-limestone);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      letter-spacing: var(--tracking-caption);
+      display: block;
+      margin-bottom: var(--spacing-8);
+    }
+
+    em {
+      color: var(--color-limestone);
+      font-style: italic;
+    }
+
+    /* Ссылки */
+    a {
+      color: var(--color-bone-white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-lichen);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--color-amber-compass);
+      border-bottom-color: var(--color-amber-compass);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--color-amber-compass);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ===== РАЗДЕЛ #risks: текст слева, картинка справа ===== */
+    .risk-flex {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--spacing-32);
+      margin-top: var(--spacing-24);
+    }
+
+    .risk-text {
+      flex: 1 1 60%;
+      min-width: 0;
+    }
+
+    .risk-figure {
+      flex: 0 0 38%;
+      margin: 0;
+      max-width: 38%;
+    }
+
+    .risk-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-cards);
+      box-shadow: var(--shadow-sm);
+      background: var(--color-fern);
+    }
+
+    /* FAQ */
+    details {
+      background: var(--color-fern);
+      border: 1px solid var(--color-lichen);
+      border-radius: var(--radius-cards);
+      padding: var(--spacing-20) var(--spacing-24);
+      margin-bottom: var(--spacing-12);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--text-body);
+      line-height: 1.35;
+      color: var(--color-bone-white);
+      list-style: none;
+      position: relative;
+      padding-right: var(--spacing-32);
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--color-amber-compass);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details summary:focus-visible {
+      outline: 3px solid var(--color-amber-compass);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    details p {
+      margin-top: var(--spacing-12);
+      margin-bottom: 0;
+      color: var(--color-parchment);
+    }
+
+    /* Кейсы */
+    article {
+      background: var(--color-fern);
+      border: 1px solid var(--color-lichen);
+      border-radius: var(--radius-cards);
+      padding: var(--card-padding);
+      margin-bottom: var(--spacing-16);
+    }
+
+    article h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-subheading);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-bone-white);
+      margin-top: 0;
+      margin-bottom: var(--spacing-8);
+    }
+
+    /* Контакты */
+    #contact ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    #contact ul li {
+      margin-bottom: var(--spacing-8);
+    }
+
+    /* Адаптив */
+    @media (max-width: 768px) {
+      .risk-flex {
+        flex-direction: column;
+      }
+
+      .risk-figure {
+        flex: 1 1 auto;
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      body {
+        font-size: 17px;
+      }
+
+      .hero-inner {
+        padding: var(--spacing-48) var(--spacing-16);
+      }
+
+      .wrap {
+        padding: var(--spacing-48) var(--spacing-16) var(--spacing-80);
+      }
+
+      .btn {
+        width: 100%;
+        padding: var(--spacing-16);
+      }
+
+      details {
+        padding: var(--spacing-16);
+      }
+
+      article {
+        padding: var(--spacing-16);
+      }
+    }
+
+    img, iframe, video, svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero {
+        animation: none;
+      }
+
+      .btn,
+      a {
+        transition: none;
+      }
+
+      .btn:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Земельный участок от государства: экспертиза до сделки, а не после</h1>
+
+      <div class="hero-text">
+        <p class="lead">Помогаю инвесторам, предпринимателям и семьям получить ликвидную землю в аренду или собственность. Проверяю ограничения, готовлю документы, сопровождаю до решения. Вы идёте в администрацию подготовленным — и не тратите деньги на участок, который нельзя освоить.</p>
+        <ul>
+          <li>Письменный отчёт по итогам проверки — вы видите, на чём основаны рекомендации</li>
+          <li>Работа по договору: срок до 6 месяцев или до 5–7 подач</li>
+          <li>7 лет в муниципальной службе — знаю, как устроена система изнутри</li>
+        </ul>
+        <p><a class="btn" href="mailto:liana-expert@yandex.ru">Бесплатный 15-минутный аудит задачи</a></p>
+        <p><small>Расскажите, что хотите получить — я скажу, какой формат работы подходит, и назову реалистичные сроки.</small></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- РАЗДЕЛ 2. ЗАЩИТА ОТ ОШИБОК -->
+    <section id="risks">
+      <h2>Ошибка в земле стоит дороже, чем кажется</h2>
+
+      <div class="risk-flex">
+        <div class="risk-text">
+          <p>Участок может иметь ограничения, делающие его непригодным для строительства дома или другого освоения, либо приводящие к существенному удорожанию стройки. Если вы обнаружите это только после покупки и строительства, то можно потерять много денег и времени. Я проверяю это до того, как вы примете решение. В своей работе я делаю риски для вас видимыми до того, как вы потратите деньги.</p>
+
+          <h3>Что проверяю</h3>
+          <ul>
+            <li>Можно ли на участке строить дом или вести другое освоение</li>
+            <li>Не попадает ли участок в зоны, где строительство запрещено или ограничено</li>
+            <li>Не проходят ли через участок охранные зоны (линии электропередач, газопроводы, водоохранные зоны)</li>
+            <li>Не находятся ли рядом объекты, которые делают жизнь или стройку некомфортной (свалки, фермы, производство)</li>
+            <li>Соответствует ли участок планам развития территории</li>
+            <li>Нет ли проблем с границами и обременениями</li>
+            <li>Есть ли перспективы оформления и потенциал роста стоимости</li>
+          </ul>
+
+          <h3>Что вы получаете на выходе</h3>
+          <p>Письменное заключение + пошаговый план. Если ограничения можно снять — показываю, как. Если нельзя — вы не тратите деньги на оформление.</p>
+        </div>
+
+        <figure class="risk-figure">
+          <img src="photo.jpg" alt="Земельный участок с меткой на карте — иллюстрация к услугам земельного эксперта">
+        </figure>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4. УСЛУГИ И СТОИМОСТЬ -->
+    <section id="services">
+      <h2>Три способа начать</h2>
+
+      <h3>Сценарий 1. «Хочу проверить участок перед покупкой»</h3>
+      <ul>
+        <li><strong>Экспресс-проверка — 5 000 ₽:</strong> базовый анализ рисков, ограничений, перспективы оформления.</li>
+        <li><strong>Полная проверка — 10 000 ₽:</strong> экспресс + градостроительный аудит, планы развития территории, потенциал роста стоимости. По итогу — письменный отчёт и рекомендации с пошаговым планом.</li>
+        <li><em>Кому:</em> тем, кто уже присмотрел участок и не хочет рисковать.</li>
+      </ul>
+
+      <h3>Сценарий 2. «Хочу, чтобы вы нашли и оформили»</h3>
+      <ul>
+        <li><strong>Подбор, проверка и подача заявлений — 50 000 ₽:</strong> поиск и полная проверка до 5 вариантов под запрос, подготовка и подача заявлений на предварительное согласование или предоставление по выбранному участку.</li>
+        <li><em>Кому:</em> тем, кто не хочет сам мониторить карты и собирать документы.</li>
+      </ul>
+
+      <h3>Сценарий 3. «Хочу всё под ключ»</h3>
+      <ul>
+        <li><strong>Сопровождение «Под ключ» — 100 000 ₽:</strong> поиск → проверка → схемы → заявления → положительное решение → сопровождение оформления. Срок до 6 месяцев или до 5–7 подач.</li>
+        <li><em>Кому:</em> тем, кто ценит время и хочет один договор на весь цикл.</li>
+      </ul>
+
+      <h3>Опция</h3>
+      <ul>
+        <li><strong>Участие в торгах (представление интересов) — 20 000 ₽:</strong> 3 часа, далее почасово.</li>
+      </ul>
+
+      <h3>Точка входа</h3>
+      <ul>
+        <li><strong>Консультация — 5 000 ₽:</strong> онлайн-разбор 30–40 минут по заранее присланному списку вопросов. <em>Если после консультации заключаем договор — стоимость засчитывается.</em></li>
+      </ul>
+
+      <p><small>Цены указаны для участков под ИЖС, ЛПХ, садоводство. Для коммерческих и фермерских целей — индивидуальный расчёт после бесплатного 15-минутного аудита.</small></p>
+      <p><small>Стоимость услуг не включает госпошлины, плату за торги и иные обязательные платежи.</small></p>
+      <p><small>Я не гарантирую получение конкретного участка или победу на торгах — решение принимает государство, и на торгах есть другие участники. Я гарантирую качество экспертизы и подготовки: вы знаете, что можно, что нельзя и что зависит от вас.</small></p>
+    </section>
+
+    <!-- РАЗДЕЛ 5. КОММЕРЧЕСКАЯ И ФЕРМЕРСКАЯ ЗЕМЛЯ -->
+    <section id="commercial">
+      <h2>Коммерческая и фермерская земля — отдельный разговор</h2>
+      <p>Для проектов под бизнес, фермерство, производство или масштабные инвестиции — индивидуальный расчёт. Начнём с бесплатного 15-минутного аудита: разберём задачу и скажем, какой формат работы подходит. Прайс — после аудита.</p>
+    </section>
+
+    <!-- РАЗДЕЛ 6. ОБО МНЕ -->
+    <section id="about">
+      <h2>Факты обо мне</h2>
+
+      <h3>7 лет на муниципальной службе</h3>
+      <p>Где я плотно работала с нормативно-правовой базой, межведомственными согласованиями, регламентами, отчётностью и другими документами. Когда я готовлю пакет документов, я опираюсь на свой опыт в земельных вопросах — и на понимание того, как работает система изнутри: как готовятся документы, как проходят согласования, где можно сократить сроки в рамках законодательства. Всё взаимодействие с администрациями я беру на себя.</p>
+
+      <h3>8+ лет — собственный бизнес</h3>
+      <p>Предпринимательский опыт научил меня системности, ответственности, работе с клиентами на результат. Я знаю, что такое вести дело с государством и доводить его до конца — и земля здесь не исключение.</p>
+
+      <h3>Высшее финансовое образование (финансовый менеджмент)</h3>
+      <p>Я считаю не только стоимость участка, но и стоимость ошибки, провожу оценку рисков и показываю, как их снизить. Я знаю, что такое считать доходность участка, а не только его цену.</p>
+
+      <h3>С 2026 года — инвестирую в землю сама</h3>
+      <p>Я не только помогаю оформлять землю другим, но и формирую собственный земельный капитал. Потому что понимаю: земля — актив, который в долгосрочной перспективе всегда растёт в цене и не обесценивается как рубли. Это не теория, а моя личная стратегия. Поэтому к клиентам-инвесторам я отношусь как к партнёрам, которым помогаю найти ликвидный актив с понятной доходностью и низким риском обесценивания.</p>
+    </section>
+
+    <!-- РАЗДЕЛ 7. КЕЙСЫ -->
+    <section id="cases">
+      <h2>Примеры задач, которые я решаю</h2>
+
+      <article>
+        <h3>Участок 12 соток, [район]</h3>
+        <p>Клиент присмотрел участок для ИЖС. При проверке выяснилось: часть участка попадает в охранную зону газопровода — строить дом на этом месте нельзя. Я показала клиенту, как перераспределить пятно застройки и какие согласования потребуются. Клиент получил участок и разрешение на строительство. Рыночная стоимость участка — [X]. Стоимость оформления — [Y].</p>
+      </article>
+
+      <article>
+        <h3>Участок 15 соток, [район]</h3>
+        <p>Клиент хотел участок в конкретной локации, но получил необоснованный отказ от администрации. Я расписала, почему отказ необоснован, и помогла подать жалобу в досудебном порядке. Решение пересмотрели, участок предоставили в аренду. Срок — [X] месяцев.</p>
+      </article>
+
+      <article>
+        <h3>Участок 10 соток, [район]</h3>
+        <p>Клиент-инвестор искал ликвидный актив. Я подобрала участок с потенциалом роста стоимости: рядом планируется развитие инфраструктуры. Оформление в собственность через торги. На момент покупки — [X], текущая оценка — [Y].</p>
+      </article>
+    </section>
+
+    <!-- РАЗДЕЛ 8. ЧТО ЗАФИКСИРОВАНО В ДОГОВОРЕ -->
+    <section id="contract">
+      <h2>Что зафиксировано в договоре</h2>
+      <ul>
+        <li>Срок работы: до 6 месяцев или до 5–7 подач (для «Под ключ»).</li>
+        <li>Письменный отчёт по итогам проверки — вы видите, на чём основаны рекомендации.</li>
+        <li>Если ограничения можно снять — показываю, как. Если нельзя — вы не тратите деньги на оформление.</li>
+        <li>Работа по договору, этапы фиксируются.</li>
+        <li><strong>Честно о работе:</strong> я не гарантирую получение конкретного участка, победу на торгах или снятие ограничения. Решение принимает государство. Я гарантирую качество экспертизы, подготовки документов и сопровождения — и защищаю вас от ошибок, которые стоят миллионов.</li>
+      </ul>
+    </section>
+
+    <!-- РАЗДЕЛ 9. ЧАСТЫЕ ВОПРОСЫ (FAQ) -->
+    <section id="faq">
+      <h2>Частые вопросы</h2>
+
+      <details>
+        <summary>Сколько занимает оформление?</summary>
+        <p>Зависит от региона и статуса земли. В рамках «Под ключ» — до 6 месяцев или до 5–7 подач. На консультации называю реалистичный срок под ваш случай.</p>
+      </details>
+
+      <details>
+        <summary>Что если участок с ограничениями?</summary>
+        <p>Показываю, какие ограничения снимаются, а какие нет. Если снять нельзя — вы узнаёте об этом до покупки, а не после.</p>
+      </details>
+
+      <details>
+        <summary>Вы гарантируете, что я получу участок?</summary>
+        <p>Нет. Решение принимает государство, на торгах есть другие участники. Я гарантирую качество экспертизы и подготовки: вы знаете, что можно, что нельзя и что зависит от вас. Если получаете необоснованный отказ — расписываю, почему он необоснован, и помогаю подать жалобу в досудебном порядке.</p>
+      </details>
+
+      <details>
+        <summary>А если дойдёт до суда?</summary>
+        <p>Спор в суде — это работа юриста. Я помогаю подготовить материалы и объясняю перспективы. Моя зона — экспертиза, документы, сопровождение до решения.</p>
+      </details>
+
+      <details>
+        <summary>Вы работаете по договору?</summary>
+        <p>Да. Этапы и сроки фиксируются.</p>
+      </details>
+
+      <details>
+        <summary>Я инвестор. Вы понимаете доходность?</summary>
+        <p>Да. Я сама инвестирую в землю и считаю не только цену участка, но и потенциал роста.</p>
+      </details>
+    </section>
+
+    <!-- РАЗДЕЛ 10. КОНТАКТЫ -->
+    <section id="contact">
+      <h2>Опишите задачу — отвечу в течение дня</h2>
+
+      <ul>
+        <li>Телефон: <a href="tel:+79232461555">+7 923 246-15-55</a></li>
+        <li>Почта: <a href="mailto:liana-expert@yandex.ru">liana-expert@yandex.ru</a></li>
+        <li>WhatsApp: <a href="https://wa.me/79232461555">Написать в WhatsApp</a></li>
+        <li>Telegram: <a href="https://t.me/+79232461555">Написать в Telegram</a></li>
+      </ul>
+
+      <p><a class="btn" href="mailto:liana-expert@yandex.ru">Бесплатный 15-минутный аудит задачи</a></p>
+    </section>
+
+  </div>
+
+</body>
+</html>
